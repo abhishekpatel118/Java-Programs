@@ -1,0 +1,25 @@
+public class PalindromeUtil {
+
+    /** Returns true if the given string is a palindrome (ignoring case). */
+    public static boolean isPalindrome(String s) {
+        // Remove everything that isn’t a letter or digit, and fold to lower case.
+        String cleaned = s.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
+        // Reverse the cleaned string and compare.
+        String reversed = new StringBuilder(cleaned).reverse().toString();
+        return cleaned.equals(reversed);
+    }
+
+    public static void main(String[] args) {
+        String[] tests = {
+                "Racecar",
+                "A man, a plan, a canal: Panama",
+                "hello",
+                "Was it a car or a cat I saw?",
+                "12321",
+                "12345"
+        };
+        for (String t : tests) {
+            System.out.printf("%-35s → %b%n", "\"" + t + "\"", isPalindrome(t));
+        }
+    }
+}
